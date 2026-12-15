@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The stars have opinions about your love life. Take the quiz (18+).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cosmic Compatibility Lab 🔮">
+<meta property="og:description" content="The stars have opinions about your love life. Take the quiz (18+).">
+<meta property="og:url" content="https://farrukhxeeshan.github.io/cosmic-compatibility-lab/">
+<meta property="og:image" content="https://farrukhxeeshan.github.io/cosmic-compatibility-lab/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://farrukhxeeshan.github.io/cosmic-compatibility-lab/preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>">
+<title>Cosmic Compatibility Lab 🔮</title>
+<style>
+  :root{--bg:#120b2e;--card:#1f1550;--pink:#ff5fa2;--gold:#ffd166;--mint:#5ef2c8;--text:#f5f0ff;--muted:#b9acd9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(ellipse at top,#2b1670,var(--bg) 70%);color:var(--text);min-height:100vh;overflow-x:hidden}
+  #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s infinite ease-in-out}
+  @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+  main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:2rem;text-align:center;line-height:1.15;margin:8px 0 4px}
+  h1 span{color:var(--pink)}
+  .sub{text-align:center;color:var(--muted);margin-bottom:18px}
+  .moon{display:block;margin:0 auto;width:110px;animation:float 4s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+  .card{background:var(--card);border:2px solid #3a2a85;border-radius:22px;padding:22px;box-shadow:0 10px 40px #0008;margin-top:16px;animation:pop .35s ease}
+  @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .q{font-size:1.25rem;font-weight:bold;margin-bottom:4px}
+  .hint{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .list{display:grid;gap:10px}
+  button.opt{background:#2c1f6b;color:var(--text);border:2px solid #4a37a8;border-radius:14px;padding:12px 8px;font-size:1rem;cursor:pointer;transition:.15s;font-family:inherit}
+  button.opt:hover{border-color:var(--pink);transform:translateY(-2px)}
+  button.opt .e{display:block;font-size:1.6rem}
+  button.opt small{color:var(--muted)}
+  .big{display:inline-block;background:linear-gradient(90deg,var(--pink),#ff8f5f);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:1.05rem;font-weight:bold;cursor:pointer;font-family:inherit;margin:6px 4px;box-shadow:0 6px 18px #ff5fa255}
+  .big.alt{background:#2c1f6b;box-shadow:none;border:2px solid #4a37a8}
+  .center{text-align:center}
+  .progress{height:8px;background:#2c1f6b;border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .progress div{height:100%;background:linear-gradient(90deg,var(--mint),var(--pink));transition:width .3s}
+  .pos-emoji{font-size:5rem;text-align:center;animation:wobble 1.6s ease-in-out infinite}
+  @keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+  .pos-name{font-size:1.7rem;text-align:center;color:var(--gold);margin:6px 0}
+  .peppers{text-align:center;font-size:1.4rem;letter-spacing:2px}
+  .label{color:var(--mint);font-weight:bold;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;margin-top:14px}
+  p{line-height:1.5}
+  .compat{display:flex;align-items:center;justify-content:center;gap:14px;font-size:2.4rem;margin:6px 0}
+  .pct{font-size:2.2rem;font-weight:bold;color:var(--pink)}
+  .warn{background:#3d1630;border:2px dashed var(--pink);border-radius:14px;padding:12px;margin-top:14px}
+  .gate p{margin:10px 0}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}
+  .confetti{position:fixed;top:-20px;font-size:1.4rem;z-index:5;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  .shake{animation:shake .5s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  @media (max-width:420px){h1{font-size:1.6rem}.card{padding:16px}button.opt{font-size:.85rem;padding:10px 4px}.grid{gap:7px}.big{width:100%;margin:6px 0}.pos-emoji{font-size:4rem}.pos-name{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main>
+  <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="50" fill="#ffd166"/>
+    <circle cx="40" cy="40" r="7" fill="#f0b84a"/><circle cx="82" cy="78" r="9" fill="#f0b84a"/><circle cx="78" cy="35" r="4" fill="#f0b84a"/>
+    <path d="M38 58 q8 -8 16 0" stroke="#3b2a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M66 58 q8 -8 16 0" stroke="#3b2a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M48 76 q12 12 26 -2" stroke="#3b2a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="70" r="5" fill="#ff8fa3" opacity=".7"/><circle cx="84" cy="68" r="5" fill="#ff8fa3" opacity=".7"/>
+  </svg>
+  <h1>Cosmic <span>Compatibility</span> Lab</h1>
+  <div class="sub">The stars have opinions about your love life. Strong ones.</div>
+  <div id="app"></div>
+  <footer>For entertainment only. The stars accept no liability for pulled hamstrings. 🌙</footer>
+</main>
+
+<script>
+const SIGNS=[
+ ["Aries","♈","fire"],["Taurus","♉","earth"],["Gemini","♊","air"],["Cancer","♋","water"],
+ ["Leo","♌","fire"],["Virgo","♍","earth"],["Libra","♎","air"],["Scorpio","♏","water"],
+ ["Sagittarius","♐","fire"],["Capricorn","♑","earth"],["Aquarius","♒","air"],["Pisces","♓","water"]];
+
+const COMBOS={
+ "fire-fire":"Two fires. Romantic? Yes. A fire hazard? Also yes. Keep an extinguisher handy and a neighbour on standby.",
+ "earth-earth":"Two earth signs. You will schedule it in a shared calendar and both turn up on time. Weirdly hot.",
+ "air-air":"Two air signs. You'll talk about it for 45 minutes first. The talking is part of the fun.",
+ "water-water":"Two water signs. Someone is going to cry, and it'll be beautiful.",
+ "earth-fire":"Fire wants it NOW, Earth wants to finish their tea. Meet in the middle: finish the tea quickly.",
+ "air-fire":"Air fans the flames. Chaotic, loud, and the neighbours have questions.",
+ "fire-water":"Steam. Literal steam. Open a window.",
+ "air-earth":"Earth brings the snacks, Air brings the ideas. Someone has to say no to at least one of the ideas.",
+ "earth-water":"Water softens Earth, Earth holds Water. Basically a well-tended garden. Gross, but sweet.",
+ "air-water":"Air overthinks, Water overfeels. Together you'll invent a whole new emotion."
+};
+
+const POSITIONS=[
+ {n:"The Wheelbarrow",e:"🛒",d:5,el:"fire",
+  how:"One of you goes hands-on-the-floor like a school sports-day wheelbarrow race, while the other stands behind holding their legs at hip height. One of you needs arm strength, the other needs balance, and you both need to act like this was the plan all along.",
+  props:"Strong arms, a clear floor and no furniture within flailing range.",
+  warn:"It is NOT a race. Nobody has ever won a wheelbarrow race indoors."},
+ {n:"The Lotus",e:"🪷",d:3,el:"water",
+  how:"One sits cross-legged and the other settles into their lap face to face, wrapping their legs around the partner's back. Slow, close, lots of eye contact. It's like a yoga class that wandered off the syllabus.",
+  props:"A soft surface, good knees and the ability to hold eye contact without giggling.",
+  warn:"If someone's foot goes to sleep, it's okay to call a time-out."},
+ {n:"The Bridge",e:"🌉",d:5,el:"earth",
+  how:"One partner goes into a full back-arch bridge (the crab pose from PE class) while the other kneels in close and takes the lead. The person in the bridge will find muscles they didn't know they had.",
+  props:"Core strength, wrists of steel and a spotter's attitude.",
+  warn:"The Bridge has a weight limit, and the weight limit is your lower back."},
+ {n:"The Standing Ovation",e:"👏",d:4,el:"fire",
+  how:"Both standing: one partner lifts the other, who wraps their legs around their waist. Very movie-scene. Very hard on the knees. A wall nearby is strongly recommended.",
+  props:"A sturdy wall, leg-day gains and a chiropractor on speed dial.",
+  warn:"Lift with your legs, not your ego."},
+ {n:"The Pretzel",e:"🥨",d:3,el:"air",
+  how:"One partner lies on their side while the other kneels and straddles one leg, with the other leg hooked around. You end up knotted together like something from a bakery that went wrong.",
+  props:"Flexibility, patience and a sense of humour about tangled limbs.",
+  warn:"Make a plan for untangling before you start."},
+ {n:"The Butterfly",e:"🦋",d:3,el:"air",
+  how:"One partner lies at the edge of the bed with hips raised and legs resting on the shoulders of the partner standing at the side. Grace is optional; a bed of the right height is essential.",
+  props:"A bed at roughly hip height (measure it, Virgo) and a pillow for support.",
+  warn:"Bed too low? Don't squat for 20 minutes. Bring a pillow."},
+ {n:"The Spider",e:"🕷️",d:4,el:"water",
+  how:"Sit facing each other, both leaning back on your hands with your legs interlaced in the middle. It looks like two crabs negotiating a peace treaty. It works better than it looks.",
+  props:"Strong triceps and a non-slip surface.",
+  warn:"Whoever laughs first has to do the dishes."},
+ {n:"The Waterfall",e:"🌊",d:4,el:"water",
+  how:"One partner lies with their upper body hanging gently off the end of the bed, head toward the floor, while the other is on top. The head rush comes free of charge.",
+  props:"A big pillow on the floor and a bed that doesn't wobble.",
+  warn:"Don't stay upside down too long. You're not a bat."},
+ {n:"The Helicopter",e:"🚁",d:5,el:"air",
+  how:"An advanced, frankly ridiculous move in which the partner on top slowly rotates a full 360°. It takes coordination, communication and a very clear sense of which way is up.",
+  props:"A pilot's licence (recommended), core strength and an emergency stop word.",
+  warn:"Abort the mission if anyone gets dizzy. Mayday is a valid safe word."},
+ {n:"The Ballet Dancer",e:"🩰",d:4,el:"earth",
+  how:"Standing face to face, one partner lifts a leg and hooks it around the other's hip, or rests it on their shoulder for the over-achievers. You need a ballerina's flexibility and a flamingo's balance.",
+  props:"Flexibility, a wall to lean on and a pre-game hamstring stretch.",
+  warn:"Stretch first. Seriously. The stars are not paying for physio."},
+ {n:"The Amazon",e:"🏹",d:4,el:"fire",
+  how:"Role reversal: one partner lies back with knees pulled up toward the chest, and the other squats on top and takes full command. It's a thigh workout disguised as romance.",
+  props:"Thighs of steel, confidence and a willingness to be bossed around.",
+  warn:"Leg day tomorrow is cancelled. This was leg day."},
+ {n:"The Lazy Sunday",e:"🛋️",d:1,el:"earth",
+  how:"The universe has heard your energy level. Spooning. Just spooning. Maybe a nap. Maybe a biscuit. The stars respect your boundaries.",
+  props:"A duvet, a cup of tea and absolutely zero ambition.",
+  warn:"Danger of falling asleep: 100%."}
+];
+
+const QUESTIONS=[
+ {k:"me",q:"What's YOUR sign?",h:"Be honest. We'll know.",signs:true},
+ {k:"them",q:"And your partner's (or crush's) sign?",h:"No partner? Pick your celebrity crush. We won't tell.",signs:true},
+ {k:"energy",q:"Your energy level tonight?",h:"Choose wisely.",opts:[["🦥","Sloth on a Sunday",0],["🙂","Normal human",1],["☕","Three espressos deep",2],["🏅","Olympian",3]]},
+ {k:"flex",q:"How flexible are you, really?",h:"The stars can see your browser history.",opts:[["🧦","I groan putting on socks",0],["🤏","I can touch my knees, ish",1],["🧘","I did yoga once in 2019",2],["🤸","I can lick my own elbow",3]]},
+ {k:"vibe",q:"Pick your vibe:",h:"",opts:[["🕯️","Romantic candles","water"],["🎪","Pure chaos","air"],["🏆","Competitive, and someone's winning","fire"],["🗺️","Adventurous explorer","earth"]]}
+];
+
+let step=-1,ans={},seen=[];
+const app=document.getElementById('app');
+
+function stars(){const s=document.getElementById('stars');for(let i=0;i<90;i++){const d=document.createElement('div');d.className='star';const z=Math.random()*2.5+.5;d.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;s.appendChild(d)}}
+function confetti(){const set=["⭐","✨","💫","🌙","💖","🔥","🪐"];for(let i=0;i<40;i++){const c=document.createElement('div');c.className='confetti';c.textContent=set[i%set.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}}
+
+function gate(){
+ app.innerHTML=`<div class="card gate center"><div style="font-size:3rem">🔞</div>
+ <p class="q">Adults only, stargazers</p>
+ <p>This quiz gives cheeky (non-graphic) bedroom advice based on your zodiac signs. It's strictly for laughs and strictly for over-18s.</p>
+ <button class="big" onclick="start()">I'm 18+, let's go ✨</button><br>
+ <button class="big alt" onclick="location.href='https://en.wikipedia.org/wiki/Zodiac'">Take me somewhere wholesome</button></div>`}
+
+function start(){step=0;ans={};seen=[];render()}
+
+function render(){
+ const Q=QUESTIONS[step];
+ let body;
+ if(Q.signs){body=`<div class="grid">${SIGNS.map((s,i)=>`<button class="opt" onclick="pick('${Q.k}',${i})"><span class="e">${s[1]}</span>${s[0]}<br><small>${s[2]}</small></button>`).join('')}</div>`}
+ else{body=`<div class="list">${Q.opts.map(o=>`<button class="opt" style="text-align:left;padding:14px" onclick='pick("${Q.k}",${JSON.stringify(o[2])})'><span style="font-size:1.5rem;margin-right:10px">${o[0]}</span>${o[1]}</button>`).join('')}</div>`}
+ app.innerHTML=`<div class="card"><div class="progress"><div style="width:${(step)/QUESTIONS.length*100}%"></div></div>
+ <div class="q">${Q.q}</div><div class="hint">${Q.h}</div>${body}</div>`;
+}
+
+function pick(k,v){ans[k]=v;step++;if(step<QUESTIONS.length)render();else loading()}
+
+function loading(){
+ const lines=["Consulting Mercury...","Mercury is in retrograde, asking Venus instead...","Venus is blushing...","Calculating flexibility coefficients...","Warning the neighbours..."];
+ let i=0;app.innerHTML=`<div class="card center"><div class="pos-emoji">🔮</div><p id="ld" class="q">${lines[0]}</p></div>`;
+ const t=setInterval(()=>{i++;if(i>=lines.length){clearInterval(t);result(true);return}document.getElementById('ld').textContent=lines[i]},650);
+}
+
+function compat(a,b){return 60+((a*7+b*13+a*b)%40)}
+
+function choose(){
+ const me=SIGNS[ans.me],them=SIGNS[ans.them];
+ const target=Math.min(5,2+Math.round((ans.energy+ans.flex)/2)+1);
+ if(ans.energy===0&&!seen.includes("The Lazy Sunday"))return POSITIONS.find(p=>p.n==="The Lazy Sunday");
+ let pool=POSITIONS.filter(p=>!seen.includes(p.n)&&p.d>1);
+ if(!pool.length){seen=[];pool=POSITIONS.filter(p=>p.d>1)}
+ const w=pool.map(p=>{let s=1;if(p.el===me[2])s+=2;if(p.el===them[2])s+=2;if(p.el===ans.vibe)s+=1.5;s+=Math.max(0,3-Math.abs(p.d-target));return s});
+ let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i]}return pool[0];
+}
+
+function result(first){
+ const me=SIGNS[ans.me],them=SIGNS[ans.them];
+ const key=[me[2],them[2]].sort().join('-');
+ const p=choose();seen.push(p.n);
+ const pep="🌶️".repeat(p.d)+"<span style='opacity:.25'>"+"🌶️".repeat(5-p.d)+"</span>";
+ app.innerHTML=`<div class="card">
+  <div class="compat"><span>${me[1]}</span><span class="pct">${compat(ans.me,ans.them)}%</span><span>${them[1]}</span></div>
+  <p class="center" style="color:var(--muted)">${me[0]} × ${them[0]} cosmic compatibility</p>
+  <p class="center" style="margin-top:8px">${COMBOS[key]}</p>
+ </div>
+ <div class="card" id="pc">
+  <div class="label center">✨ The stars prescribe ✨</div>
+  <div class="pos-emoji">${p.e}</div>
+  <div class="pos-name">${p.n}</div>
+  <div class="peppers">${pep}</div>
+  <p class="center hint" style="margin-top:4px">Difficulty: ${["","Nap-level","Easy","Moderate","Spicy","Cirque du Soleil"][p.d]}</p>
+  <div class="label">How it works</div><p>${p.how}</p>
+  <div class="label">You will need</div><p>${p.props}</p>
+  <div class="warn">⚠️ <b>Cosmic safety notice:</b> ${p.warn}</div>
+  <div class="center" style="margin-top:18px">
+   <button class="big" onclick="again()">🎲 Too easy, give me another</button><br>
+   <button class="big alt" onclick="share()">📤 Send to a friend</button>
+   <button class="big alt" onclick="start()">🔄 Start over</button>
+  </div>
+ </div>`;
+ confetti();
+ if(!first)document.getElementById('pc').classList.add('shake');
+}
+
+function again(){result(false);window.scrollTo({top:document.getElementById('pc').offsetTop-20,behavior:'smooth'})}
+
+async function share(){
+ const d={title:"Cosmic Compatibility Lab",text:"The stars have a bedroom prescription for you 🔮😏",url:location.href};
+ try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(location.href);alert("Link copied! 🔗")}}catch(e){}
+}
+
+stars();gate();
+</script>
+</body>
+</html>
